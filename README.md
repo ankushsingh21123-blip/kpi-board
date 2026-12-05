@@ -9,3 +9,5 @@ Business-analytics service built on SQL. An in-memory SQLite database holds 600 
 - `tests/` 6 unit tests: `python -m unittest discover -s tests`
 
 The data is synthetic, so numbers only show the queries work, not a real business. AI assistance was used while building this project.
+
+Deployed on Vercel (Python serverless API + static page).
