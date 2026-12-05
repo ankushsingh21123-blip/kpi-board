@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/(headline|monthly|breakdown|discounts)", "destination": "/api/index?ep=$1" }
+  ]
+}
