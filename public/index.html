@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPI Board: sales analytics on SQL</title>
+<style>body{font-family:system-ui,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;color:#111}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left}.k{display:flex;gap:12px;flex-wrap:wrap}.k div{background:#f4f4f4;padding:10px 14px;border-radius:6px}b{font-size:1.3em;display:block}small{color:#555}</style></head><body>
+<h1>KPI Board</h1><small>SQL-driven sales KPIs (SQLite) over 600 synthetic orders.</small>
+<div class="k" id="h"></div><h3>Monthly revenue</h3><div id="m"></div><h3>By region</h3><div id="r"></div><h3>By product</h3><div id="p"></div><h3>Discount impact</h3><div id="d"></div>
+<p><small>Synthetic data, built with AI assistance. Numbers show the queries work, not a real business.</small></p>
+<script>
+const j=u=>fetch(u).then(r=>r.json());
+const tbl=rows=>'<table><tr>'+Object.keys(rows[0]).map(k=>'<th>'+k+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+(v===null?'-':v)+'</td>').join('')+'</tr>').join('')+'</table>';
+j('/api/headline').then(h=>document.getElementById('h').innerHTML=Object.entries(h).map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join(''));
+j('/api/monthly').then(r=>m.innerHTML=tbl(r));j('/api/breakdown?by=region').then(r=>document.getElementById('r').innerHTML=tbl(r));
+j('/api/breakdown?by=product').then(r=>p.innerHTML=tbl(r));j('/api/discounts').then(r=>d.innerHTML=tbl(r));
+</script></body></html>
